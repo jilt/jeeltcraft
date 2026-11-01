@@ -21,6 +21,7 @@
      <AIDev v-else-if="page === 'ai'" :key="'ai'" />
      <Web3Dev v-else-if="page === 'web3'" :key="'web3'" />
      <EPrivacyDeck v-else-if="page === 'eprivacy'" :key="'eprivacy'" @navigate="navigateTo($event)" />
+     <EPrivacyDeckEn v-else-if="page === 'eprivacy-en'" :key="'eprivacy-en'" @navigate="navigateTo($event)" />
 
     <CreatorLinks />
   </div>
@@ -32,13 +33,14 @@ import Home from './pages/Home.vue'
 import AIDev from './pages/AIDev.vue'
 import Web3Dev from './pages/Web3Dev.vue'
 import EPrivacyDeck from './pages/EPrivacyDeck.vue'
+import EPrivacyDeckEn from './pages/EPrivacyDeckEn.vue'
 import CreatorLinks from './components/CreatorLinks.vue'
 
-type PageKey = 'home' | 'ai' | 'web3' | 'eprivacy'
+type PageKey = 'home' | 'ai' | 'web3' | 'eprivacy' | 'eprivacy-en'
 
 const page = ref<PageKey>('home')
 
-const validPages = new Set<PageKey>(['home', 'ai', 'web3', 'eprivacy'])
+const validPages = new Set<PageKey>(['home', 'ai', 'web3', 'eprivacy', 'eprivacy-en'])
 
 const navigateTo = (newPage: PageKey) => {
   if (validPages.has(newPage)) {

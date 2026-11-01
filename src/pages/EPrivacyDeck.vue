@@ -1,6 +1,7 @@
 <template>
   <div class="deck" ref="deckEl" @click="onDeckClick">
     <a href="https://itch.io/jilt" target="_blank" rel="noreferrer" class="exit-btn" style="text-decoration:none;display:inline-block;">← Lezione</a>
+    <a href="#eprivacy-en" class="exit-btn" style="text-decoration:none;display:inline-block;right:auto;left:28px;">EN</a>
 
 
   <!-- 1 · TITOLO -->
@@ -303,7 +304,7 @@ curl https://api.8004scan.io/api/v1/agents/84532/<span class="k">&lt;agentId&gt;
     <div class="divider animate-in"></div>
     <div class="grid-2 animate-in">
       <ul class="bullet-list">
-         <li><b>Lezione completa:</b> <a href="https://itch.io/jilt" target="_blank">itch.io/jilt</a> · sezione 07</li>
+         <li><b>Il gioco:</b> <a href="https://jilt.itch.io/VespR" target="_blank">jilt.itch.io/VespR</a> · costruisci skill privacy-preserving per IronClaw su <a href="https://near.ai" target="_blank">NEAR AI</a></li>
         <li><b>Standard:</b> <a href="https://eips.ethereum.org/EIPS/eip-8004" target="_blank">eips.ethereum.org/EIPS/eip-8004</a></li>
         <li><b>Explorer:</b> <a href="https://8004scan.io/" target="_blank">8004scan.io</a> · <a href="https://best-practices.8004scan.io/" target="_blank">best-practices</a></li>
       </ul>

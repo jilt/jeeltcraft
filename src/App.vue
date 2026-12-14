@@ -2,7 +2,7 @@
   <div class="app-root">
     <header class="site-header">
         <div class="logo" @click="navigateTo('home')">
-        <img src="/favicon.svg" alt="jeeltcraft logo" class="logo-image" @click="navigateTo('home')" />
+        <img src="/favicon.png" alt="jeeltcraft logo" class="logo-image" @click="navigateTo('home')" />
       </div>
       <nav class="nav">
          <button @click="navigateTo('ai')">AI</button>

@@ -62,16 +62,9 @@
 
   <article data-page="ai">
     <div class="lead"><h2>Game art and video, built in ComfyUI</h2>
-      <p>Workflows to run, a custom node to install, and graphs to open. Or have one made for your project on Ko-fi.</p>
+      <p>Workflows to run and a custom node to install. Or have one made for your project on Ko-fi.</p>
       <div class="chips" id="filters" role="group" aria-label="Filter workflows"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="game" aria-pressed="false">Game assets</button><button class="chip" data-f="video" aria-pressed="false">Video</button><button class="chip" data-f="node" aria-pressed="false">Custom nodes</button></div></div>
     <div id="works"></div>
-
-    <section class="band dark" id="graphs"><h3>Open a graph</h3>
-      <p>Drag to move and use the buttons to zoom. The JSON file drops straight into ComfyUI.</p>
-      <div class="chips" id="gtabs" role="group" aria-label="Choose a graph"></div>
-      <div class="gwrap"><canvas id="gview" tabindex="0" aria-label="ComfyUI node graph"></canvas><div class="zoom"><button id="gin" aria-label="Zoom in">+</button><button id="gout" aria-label="Zoom out">-</button><button id="gall">Fit</button></div></div>
-      <div class="acts left"><button class="btn" id="gcopy">Copy JSON</button><button class="btn plain" id="gsave">Download</button><span id="gnote" role="status"></span></div>
-    </section>
 
     <section class="band" id="hf"><h3>On Hugging Face</h3>
       <div class="two">
@@ -85,7 +78,6 @@
         </div>
         <div class="term"><div class="bar"><span>Luminous</span><span id="led" data-s="wait" role="status">Idle</span></div>
           <div class="in"><p>Ask an open-source Ethereum assistant. It is Qwen2.5 7B running in my own Hugging Face Space.</p>
-          <div class="chips" id="skills" role="group" aria-label="Topic"></div>
           <div id="log" role="log" aria-live="polite"></div>
           <div class="chips" id="asks"><button type="button" class="ask">What does ERC-4626 standardise?</button><button type="button" class="ask">How do I cut gas in a loop?</button></div>
           <form id="chat"><label for="q" class="sr">Your message</label><input id="q" maxlength="1500" autocomplete="off" placeholder="Ask about contracts, gas or security"><button class="btn" id="send">Send</button></form></div>

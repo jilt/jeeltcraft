@@ -1,5 +1,5 @@
 import { MODEL, WORKS, SERVICES, DROID, WEB3, TALK, LINKS } from './data.js';
-import { getGraph, draw, fit, viewer } from './graph.js';
+import { getGraph, draw, fit } from './graph.js';
 import { initChat } from './chat.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const ext = 'target="_blank" rel="noreferrer"', store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
@@ -9,7 +9,7 @@ const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#works').innerHTML = WORKS.map(w => { const s = SERVICES[w.service]; return `<section class="work" data-k="${w.kind.join(' ')}">
   <div class="pic ${w.wide ? 'wide' : ''} ${w.tall ? 'tall' : ''}">${w.before ? `<img src="${w.before}" alt="${w.alt}, before"><img class="after" src="${w.after}" alt="${w.alt}, after"><u></u><span class="ba">Before</span><span class="ba r">After</span><input class="cmp" id="cmp-${w.id}" type="range" min="0" max="100" value="50" aria-label="Compare before and after">` : w.img ? `<img src="${w.img}" alt="${w.alt}">` : `<canvas data-mini="${w.graph}" role="img" aria-label="Node graph of ${w.title}"></canvas>`}${w.isNew ? '<span class="new">New workflow</span>' : w.isNode ? '<span class="new">Custom node</span>' : ''}</div>
   <div class="txt"><h3>${w.title}</h3><p>${w.text}</p><dl class="io">${w.give ? `<div><dt>You give</dt><dd>${w.give}</dd></div>` : ''}<div><dt>You get</dt><dd>${w.get}</dd></div></dl>
-  <div class="acts left">${w.run ? `<a class="btn" href="${w.run}" ${ext}>Run on SeaArt</a>` : ''}${w.code ? `<a class="btn" href="${w.code}" ${ext}>Get the node</a>` : ''}${w.graph ? `<button class="btn ${w.run || w.code ? 'plain' : ''}" data-graph="${w.graph}">Open graph</button>` : ''}${w.extra ? `<a class="btn plain" href="${w.extra[1]}" ${ext}>${w.extra[0]}</a>` : ''}</div>
+  <div class="acts left">${w.run ? `<a class="btn" href="${w.run}" ${ext}>Run on SeaArt</a>` : ''}${w.code ? `<a class="btn" href="${w.code}" ${ext}>Get the node</a>` : ''}${w.extra ? `<a class="btn plain" href="${w.extra[1]}" ${ext}>${w.extra[0]}</a>` : ''}</div>
   <div class="svc"><a href="#contact" data-brief="${w.isNode ? 'A ComfyUI custom node, like ' + w.title : 'Something like ' + w.title}">${w.isNode ? 'Have a node made' : 'Commission one like this'}</a><span>${s.name}, ${s.price === 'Open' ? 'open price' : s.price + ' ' + s.per}</span><a href="${s.url}" ${ext}>See it on Ko-fi</a></div></div></section>`; }).join('');
 $('#dapps').innerHTML = WEB3.map(w => `<section class="work"><a class="pic ${w.video ? 'vid' : ''}" ${w.video ? `data-video="${w.video}"` : ''} href="${w.video ? `https://drive.google.com/file/d/${w.video}/view` : w.links[0][1]}" ${ext} aria-label="${w.video ? 'Play the explainer' : w.links[0][0]}: ${w.title}"><img src="${w.img}" alt="${w.alt}">${w.sprite ? '<i class="runner" aria-hidden="true"></i>' : ''}${w.video ? '<b class="play" aria-hidden="true"></b>' : ''}</a>
   <div class="txt"><p class="meta">${w.tag}, ${w.chain}</p><h3>${w.title}</h3><p>${w.text}</p><ul class="facts">${w.facts.map(f => `<li>${f}</li>`).join('')}</ul><div class="acts left">${w.links.map((l, i) => `<a class="btn ${i ? 'plain' : ''}" href="${l[1]}" ${ext}>${l[0]}</a>`).join('')}</div></div></section>`).join('');
@@ -24,18 +24,7 @@ $('#filters').addEventListener('click', e => { const b = e.target.closest('butto
 /* ---------- graphs ---------- */
 const minis = () => $$('[data-mini]').forEach(async c => { if (c.clientWidth) { try { const g = await getGraph(c.dataset.mini); draw(c, g, fit(c, g, 16)); } catch {} } });
 new ResizeObserver(() => minis()).observe($('#works'));
-const gv = viewer($('#gview')), withGraph = WORKS.filter(w => w.graph); let gurl = null;
-$('#gtabs').innerHTML = withGraph.map(w => `<button class="chip" data-graph="${w.graph}">${w.title}</button>`).join('');
-async function openGraph(url) { gurl = url; $$('#gtabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.graph === url)); $('#gnote').textContent = ''; try { const g = await getGraph(url); if (gurl === url) { gv.set(g); $('#gnote').textContent = `${g.nodes.length} nodes`; } } catch { $('#gnote').textContent = 'This graph did not load. Try again.'; } }
-document.addEventListener('click', e => { const b = e.target.closest('[data-graph]'); if (!b) return; openGraph(b.dataset.graph); if (!b.closest('#gtabs')) $('#graphs').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); });
-$('#gin').onclick = () => gv.zoom(1.3); $('#gout').onclick = () => gv.zoom(.77); $('#gall').onclick = () => gv.all();
 async function copy(text, note) { try { await navigator.clipboard.writeText(text); note.textContent = 'Copied.'; } catch { note.textContent = 'Copy was blocked by the browser.'; } }
-$('#gcopy').onclick = async () => copy(JSON.stringify(await getGraph(gurl), null, 1), $('#gnote'));
-$('#gsave').onclick = async () => {
-  const filename = gurl.split('/').pop(), data = JSON.stringify(await getGraph(gurl), null, 1);
-  if (window.claude?.use) { const d = await window.claude.use('downloads'); if (!d) return void ($('#gnote').textContent = 'Downloads are off in this preview. Use Copy JSON.'); try { await d.save({ filename, data }); $('#gnote').textContent = 'Saved.'; } catch { $('#gnote').textContent = 'Not saved.'; } return; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = filename; a.click();
-};
 
 /* ---------- DroidCore prompt ---------- */
 const on = new Set(['cyborg', 'action pose', 'sword']);
@@ -84,7 +73,7 @@ async function route() {
   if (town && !wasOpen) { town.start(); await town.goTo(id, 1000); if (me !== turn) return; }
   $$('[data-page]').forEach(a => a.hidden = a.dataset.page !== id); $('#path').textContent = TITLES[id]; page.hidden = false; $('#scroll').scrollTop = 0; page.focus({ preventScroll: true }); town?.stop();
   if (id === 'agents') { const l = OLD[location.hash.slice(1)]; if (l || !$('#deck').src) setLang(l || 'en'); }
-  if (id === 'ai') { minis(); openGraph(gurl || withGraph[0].graph); if (id) chat.wake(); }
+  if (id === 'ai') { minis(); chat.wake(); }
 }
 addEventListener('hashchange', route);
 addEventListener('keydown', e => { if (e.key === 'Escape' && here()) location.hash = 'home'; });

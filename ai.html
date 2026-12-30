@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <!-- seo -->
 <title>ComfyUI workflows and custom nodes | jeeltcraft</title>
-<meta name="description" content="ComfyUI workflows for game art and video, the ArchForge custom node and the DroidCore LoRA, by a creative developer. Open the graphs or commission your own.">
+<meta name="description" content="ComfyUI workflows for game art and video, the ArchForge custom node and the DroidCore LoRA, by a creative developer. Commission your own.">
 <meta name="author" content="Laura Camellini">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://jeeltcraft.com/ai">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="jeeltcraft">
 <meta property="og:url" content="https://jeeltcraft.com/ai">
 <meta property="og:title" content="ComfyUI workflows and custom nodes | jeeltcraft">
-<meta property="og:description" content="ComfyUI workflows for game art and video, the ArchForge custom node and the DroidCore LoRA, by a creative developer. Open the graphs or commission your own.">
+<meta property="og:description" content="ComfyUI workflows for game art and video, the ArchForge custom node and the DroidCore LoRA, by a creative developer. Commission your own.">
 <meta property="og:image" content="https://jeeltcraft.com/share/ai.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@jeeltcraft">
 <meta name="twitter:creator" content="@jeeltcraft">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://jeeltcraft.com/#laura","name":"Laura Camellini","alternateName":["jeeltcraft","jilt"],"jobTitle":"Creative developer","url":"https://jeeltcraft.com/","image":"https://jeeltcraft.com/assets/logo.png","homeLocation":{"@type":"Country","name":"Italy"},"knowsAbout":["Creative development","ComfyUI","LoRA training","three.js","DeFi","GameFi","Smart contracts","AI agents","NEAR Protocol"],"sameAs":["https://www.linkedin.com/in/jeeltcraft","https://github.com/jilt","https://huggingface.co/jeeltcraft","https://civitai.com/user/jilt","https://jilt.itch.io/","https://ko-fi.com/jeeltcraft","https://x.com/jeeltcraft","https://instagram.com/jeeltcraft","https://nestedneons.tumblr.com/"]},{"@type":"WebSite","@id":"https://jeeltcraft.com/#site","name":"jeeltcraft","url":"https://jeeltcraft.com/","inLanguage":"en","publisher":{"@id":"https://jeeltcraft.com/#laura"}},{"@type":"CollectionPage","@id":"https://jeeltcraft.com/ai","url":"https://jeeltcraft.com/ai","name":"ComfyUI workflows and custom nodes | jeeltcraft","description":"ComfyUI workflows for game art and video, the ArchForge custom node and the DroidCore LoRA, by a creative developer. Open the graphs or commission your own.","primaryImageOfPage":"https://jeeltcraft.com/share/ai.jpg","isPartOf":{"@id":"https://jeeltcraft.com/#site"},"about":{"@id":"https://jeeltcraft.com/#laura"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://jeeltcraft.com/#laura","name":"Laura Camellini","alternateName":["jeeltcraft","jilt"],"jobTitle":"Creative developer","url":"https://jeeltcraft.com/","image":"https://jeeltcraft.com/assets/logo.png","homeLocation":{"@type":"Country","name":"Italy"},"knowsAbout":["Creative development","ComfyUI","LoRA training","three.js","DeFi","GameFi","Smart contracts","AI agents","NEAR Protocol"],"sameAs":["https://www.linkedin.com/in/jeeltcraft","https://github.com/jilt","https://huggingface.co/jeeltcraft","https://civitai.com/user/jilt","https://jilt.itch.io/","https://ko-fi.com/jeeltcraft","https://x.com/jeeltcraft","https://instagram.com/jeeltcraft","https://nestedneons.tumblr.com/"]},{"@type":"WebSite","@id":"https://jeeltcraft.com/#site","name":"jeeltcraft","url":"https://jeeltcraft.com/","inLanguage":"en","publisher":{"@id":"https://jeeltcraft.com/#laura"}},{"@type":"CollectionPage","@id":"https://jeeltcraft.com/ai","url":"https://jeeltcraft.com/ai","name":"ComfyUI workflows and custom nodes | jeeltcraft","description":"ComfyUI workflows for game art and video, the ArchForge custom node and the DroidCore LoRA, by a creative developer. Commission your own.","primaryImageOfPage":"https://jeeltcraft.com/share/ai.jpg","isPartOf":{"@id":"https://jeeltcraft.com/#site"},"about":{"@id":"https://jeeltcraft.com/#laura"}}]}</script>
 <!-- /seo -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="assets/logo.png">
@@ -62,16 +62,9 @@
 
   <article data-page="ai">
     <div class="lead"><h2>Game art and video, built in ComfyUI</h2>
-      <p>Workflows to run, a custom node to install, and graphs to open. Or have one made for your project on Ko-fi.</p>
+      <p>Workflows to run and a custom node to install. Or have one made for your project on Ko-fi.</p>
       <div class="chips" id="filters" role="group" aria-label="Filter workflows"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="game" aria-pressed="false">Game assets</button><button class="chip" data-f="video" aria-pressed="false">Video</button><button class="chip" data-f="node" aria-pressed="false">Custom nodes</button></div></div>
     <div id="works"></div>
-
-    <section class="band dark" id="graphs"><h3>Open a graph</h3>
-      <p>Drag to move and use the buttons to zoom. The JSON file drops straight into ComfyUI.</p>
-      <div class="chips" id="gtabs" role="group" aria-label="Choose a graph"></div>
-      <div class="gwrap"><canvas id="gview" tabindex="0" aria-label="ComfyUI node graph"></canvas><div class="zoom"><button id="gin" aria-label="Zoom in">+</button><button id="gout" aria-label="Zoom out">-</button><button id="gall">Fit</button></div></div>
-      <div class="acts left"><button class="btn" id="gcopy">Copy JSON</button><button class="btn plain" id="gsave">Download</button><span id="gnote" role="status"></span></div>
-    </section>
 
     <section class="band" id="hf"><h3>On Hugging Face</h3>
       <div class="two">
@@ -85,7 +78,6 @@
         </div>
         <div class="term"><div class="bar"><span>Luminous</span><span id="led" data-s="wait" role="status">Idle</span></div>
           <div class="in"><p>Ask an open-source Ethereum assistant. It is Qwen2.5 7B running in my own Hugging Face Space.</p>
-          <div class="chips" id="skills" role="group" aria-label="Topic"></div>
           <div id="log" role="log" aria-live="polite"></div>
           <div class="chips" id="asks"><button type="button" class="ask">What does ERC-4626 standardise?</button><button type="button" class="ask">How do I cut gas in a loop?</button></div>
           <form id="chat"><label for="q" class="sr">Your message</label><input id="q" maxlength="1500" autocomplete="off" placeholder="Ask about contracts, gas or security"><button class="btn" id="send">Send</button></form></div>

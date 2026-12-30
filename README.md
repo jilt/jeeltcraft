@@ -1,30 +1,38 @@
-# jeeltcraft
+# jeeltcraft.com, 3D portfolio
 
-Home page project showcase
+A static site: no build step. Upload this folder to Vercel (Framework preset: Other), or serve it with `npx serve`.
 
-## Licensing
+- `data.js`: all workflows, projects, services and links. Start here to edit content.
+- `scene.js`: the town, billboard menu, building signs, colours (`PAINT`) and camera stops (`STOPS`).
+- `graph.js`: the ComfyUI graph viewer. It reads any workflow saved with ComfyUI's normal Save.
+- `chat.js`: the Luminous chat.
+- `slides/`: the e-privacy deck in English and Italian, taken from the Vue pages. Each also opens on its own at `/slides/en.html` and `/slides/it.html`. Old links to `#eprivacy` and `#eprivacy-en` still work and open the Agents section.
+- HooKeeper's explainer plays from Google Drive when a visitor presses play. Keep the file shared with "anyone with the link". To swap it, change `video` in `data.js`.
+- `workflows/`: `pixel-art-game-generator.json` is the graph from jilt/GameVault. `droidcore-boss-intro.json` and `menu-loop.json` are new and have not been run yet. File names must match the models you have installed.
 
-This entire project, including all lesson content, code examples, diagrams, and educational materials, is licensed under the GNU General Public License v2 (GPL-2.0).
+## Search and social
 
-## GPL-2.0 Terms
-- **Free to use, modify, and distribute** - all components are covered by the same license
-- **Full source code required** - including lesson files, example code, and educational materials
-- **No restrictions on commercial use** - provided GPL terms are followed
-- **Must preserve license notices** - all GPL-2.0 copyright and license notices must remain intact
-- **Share derivative works under same license** - any modifications or derivative works must also be GPL-2.0
+`seo.mjs` holds every title, description and share card. Edit it and run `node seo.mjs`; run it again after any change to `index.html`, because `ai.html`, `web3.html`, `agents.html` and `contact.html` are copies of it with their own metadata. It also writes `sitemap.xml` and `robots.txt`. Share images are in `share/` (1200 x 630).
 
-## Lesson Content Access
+Share `jeeltcraft.com/ai`, `/web3`, `/agents` or `/contact` to get that section's own preview card.
 
-The "Futuristic Architectures of Generative AI" lesson is maintained in a separate private repository to preserve the author's work and provide controlled access for educational purposes.
+## Turn on the live chat
 
-For access to the complete lesson materials (English and Italian versions), please request a per-person download key from the author. The lesson is distributed through itch.io in a gated environment with download tracking.
+The Space's `app.py` shows no CORS setup, so browsers will block calls from jeeltcraft.com. In `app.py`, right after the FastAPI app `api` is created, add:
 
-## Citation
-When using or referencing this work, please cite:
+```python
+from fastapi.middleware.cors import CORSMiddleware
 
-> Camellini, L. (2025). Futuristic Architectures of Generative AI. jeeltcraft. https://jeeltcraft.com/#lesson. Licensed under GPL-2.0.
+api.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://jeeltcraft.com", "https://www.jeeltcraft.com"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["content-type"],
+)
+```
 
-## Important Notes
-- All content (code, lesson materials, examples, assets) is covered by GPL-2.0
-- The main lesson files in `src/pages/Lesson.vue` and `src/pages/Lezione.vue` contain explicit license notices at the top of each file
-- The lesson is not publicly editable - all modifications and additions require direct coordination with the author
+For testing on your own machine, add your local address to `allow_origins` too.
+
+## Credits
+
+3D model: "Cyberpunk low poly Environment" by Tomas Anglim, CC BY 4.0, recoloured with new signs. The credit on the Contact page must stay. three.js r170, MIT.

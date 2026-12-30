@@ -1,40 +1,147 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>jeeltcraft | Web3 & AI Builder</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
-    <meta
-      name="description"
-      content="Creative developer building Web3 GameFi dApps, DeFi protocols tools and AI-powered data visualizations. Smart contracts, ComfyUI workflows and interactive frontends."
-    >
-    <meta
-      name="keywords"
-      content="web3 developer, gamefi developer, defi smart contracts, ai defi, nft dapps, blockchain engineer, near rust, solidity, starknet, cosmos, comfyui"
-    />
-    <meta name="author" content="jeeltcraft">
-    <meta name="robots" content="index,follow">
+<head>
+<meta charset="utf-8">
+<!-- seo -->
+<title>Creative developer for AI, games and DeFi | jeeltcraft</title>
+<meta name="description" content="Laura Camellini is a creative developer in Italy. Explore ComfyUI workflows, custom nodes, DeFi apps and on-chain games in an interactive 3D town.">
+<meta name="author" content="Laura Camellini">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://jeeltcraft.com/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="jeeltcraft">
+<meta property="og:url" content="https://jeeltcraft.com/">
+<meta property="og:title" content="Creative developer for AI, games and DeFi | jeeltcraft">
+<meta property="og:description" content="Laura Camellini is a creative developer in Italy. Explore ComfyUI workflows, custom nodes, DeFi apps and on-chain games in an interactive 3D town.">
+<meta property="og:image" content="https://jeeltcraft.com/share/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A floating neon town with a billboard menu">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@jeeltcraft">
+<meta name="twitter:creator" content="@jeeltcraft">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://jeeltcraft.com/#laura","name":"Laura Camellini","alternateName":["jeeltcraft","jilt"],"jobTitle":"Creative developer","url":"https://jeeltcraft.com/","image":"https://jeeltcraft.com/assets/logo.png","homeLocation":{"@type":"Country","name":"Italy"},"knowsAbout":["Creative development","ComfyUI","LoRA training","three.js","DeFi","GameFi","Smart contracts","AI agents","NEAR Protocol"],"sameAs":["https://www.linkedin.com/in/jeeltcraft","https://github.com/jilt","https://huggingface.co/jeeltcraft","https://civitai.com/user/jilt","https://jilt.itch.io/","https://ko-fi.com/jeeltcraft","https://x.com/jeeltcraft","https://instagram.com/jeeltcraft","https://nestedneons.tumblr.com/"]},{"@type":"WebSite","@id":"https://jeeltcraft.com/#site","name":"jeeltcraft","url":"https://jeeltcraft.com/","inLanguage":"en","publisher":{"@id":"https://jeeltcraft.com/#laura"}},{"@type":"ProfilePage","@id":"https://jeeltcraft.com/","url":"https://jeeltcraft.com/","name":"Creative developer for AI, games and DeFi | jeeltcraft","description":"Laura Camellini is a creative developer in Italy. Explore ComfyUI workflows, custom nodes, DeFi apps and on-chain games in an interactive 3D town.","primaryImageOfPage":"https://jeeltcraft.com/share/home.jpg","isPartOf":{"@id":"https://jeeltcraft.com/#site"},"mainEntity":{"@id":"https://jeeltcraft.com/#laura"}}]}</script>
+<!-- /seo -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<meta name="theme-color" content="#050505">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&family=VT323&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wobble" x="-2%" y="-10%" width="104%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter></svg>
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Creative Web3 & AI DeFi Developer | jeeltcraft">
-    <meta property="og:description" content="Web3 GameFi, DeFi, NFT and AI tooling. Smart contracts, dApps and ComfyUI workflows.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://jeeltcraft.com/">
-    <meta property="og:image" content="https://jeeltcraft.com/og-cover.jpg">
+<canvas id="town" aria-label="A floating neon town. Drag to look around, or click the billboard or a building to open a section."></canvas>
+<header id="card">
+  <img src="assets/logo.png" alt="" width="56" height="56">
+  <div><h1>jeeltcraft <span>Creative developer</span></h1><p>Open-source product design for the next AI and Web3 wave.</p></div>
+</header>
+<nav id="desk" aria-label="My other pages">
+  <a href="https://nestedneons.tumblr.com/" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#4540e4" d="M1 1h14v14H1z"/><path fill="#f5f5f5" d="M6 3h3v2h2v2H9v4h2v2H7v-1H6V7H4V5h2z"/></svg>Tumblr</a>
+  <a href="https://civitai.com/user/jilt" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#b74be7" d="M6 1h4v1h2v1h2v10h-2v1h-2v1H6v-1H4v-1H2V3h2V2h2z"/><path fill="#050505" d="M6 4h4v1h1v2H9V6H7v4h2V9h2v2h-1v1H6v-1H5V5h1z"/></svg>Civitai</a>
+  <a href="https://jilt.itch.io/" target="_blank" rel="noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#ffb800" d="M3 4h10v1h1v1h1v6h-1v1h-2v-1h-1v-1H5v1H4v1H2v-1H1V6h1V5h1z"/><path fill="#050505" d="M4 6h1v1h1v1H5v1H4V8H3V7h1zM11 6h1v1h-1zM10 8h1v1h-1z"/></svg>itch.io</a>
+</nav>
+<p id="tag" hidden></p>
+<nav id="fallback" hidden aria-label="Sections"><a href="#ai">AI flows</a><a href="#web3">Web3</a><a href="#agents">Agents</a><a href="#contact">Contact</a></nav>
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Creative Web3 & AI DeFi Developer | jeeltcraft">
-    <meta name="twitter:description" content="Web3 GameFi, DeFi, NFT and AI tools portfolio.">
-    <meta name="twitter:image" content="https://jeeltcraft.com/og-cover.jpg">
+<section id="boot" class="win" aria-label="Loading">
+  <div class="bar"><span>jeeltcraft.exe</span></div>
+  <div class="in">
+    <p id="bootmsg">Loading the town</p>
+    <div class="prog" role="progressbar" aria-label="Loading"><i></i></div>
+    <p class="tip">Tip: drag to look around. The billboard is the menu.</p>
+    <div class="acts"><button id="quiet" class="btn plain" disabled>Enter without sound</button><button id="enter" class="btn" disabled>Enter</button></div>
+  </div>
+</section>
 
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<main id="page" class="win" hidden tabindex="-1">
+  <div class="bar"><span id="path"></span><a href="#home" id="close" aria-label="Close and go back to the town">X</a></div>
+  <div id="scroll">
+
+  <article data-page="ai">
+    <div class="lead"><h2>Game art and video, built in ComfyUI</h2>
+      <p>Workflows to run, a custom node to install, and graphs to open. Or have one made for your project on Ko-fi.</p>
+      <div class="chips" id="filters" role="group" aria-label="Filter workflows"><button class="chip" data-f="all" aria-pressed="true">All</button><button class="chip" data-f="game" aria-pressed="false">Game assets</button><button class="chip" data-f="video" aria-pressed="false">Video</button><button class="chip" data-f="node" aria-pressed="false">Custom nodes</button></div></div>
+    <div id="works"></div>
+
+    <section class="band dark" id="graphs"><h3>Open a graph</h3>
+      <p>Drag to move and use the buttons to zoom. The JSON file drops straight into ComfyUI.</p>
+      <div class="chips" id="gtabs" role="group" aria-label="Choose a graph"></div>
+      <div class="gwrap"><canvas id="gview" tabindex="0" aria-label="ComfyUI node graph"></canvas><div class="zoom"><button id="gin" aria-label="Zoom in">+</button><button id="gout" aria-label="Zoom out">-</button><button id="gall">Fit</button></div></div>
+      <div class="acts left"><button class="btn" id="gcopy">Copy JSON</button><button class="btn plain" id="gsave">Download</button><span id="gnote" role="status"></span></div>
+    </section>
+
+    <section class="band" id="hf"><h3>On Hugging Face</h3>
+      <div class="two">
+        <div class="droid"><h4>DroidCore, a LoRA for armoured cyborgs</h4>
+          <p>Trained on anime line-art magazine covers, then pulled toward realistic cyborg fashion. Tuned for action poses and weapons.</p>
+          <dl><div><dt>Base</dt><dd>FLUX.1 dev</dd></div><div><dt>Strength</dt><dd>1</dd></div><div><dt>Clip skip</dt><dd>3</dd></div><div><dt>File</dt><dd>306 MB</dd></div></dl>
+          <h5>Build a prompt</h5><div id="tags"></div>
+          <output id="prompt"></output>
+          <p class="fine">Drop the trigger word w4rr10r and results turn more photorealistic. FLUX.1 dev has a non-commercial licence, so read it before using the model in paid work.</p>
+          <div class="acts left"><button class="btn" id="pcopy">Copy prompt</button><a class="btn plain" href="https://huggingface.co/jeeltcraft/DroidCore" target="_blank" rel="noreferrer">Get the model</a><a class="btn plain" href="https://civitai.com/models/1128690/droidcore" target="_blank" rel="noreferrer">See it on Civitai</a><a class="btn plain" data-brief="A custom LoRA like DroidCore" href="#contact">Train one for me</a></div>
+        </div>
+        <div class="term"><div class="bar"><span>Luminous</span><span id="led" data-s="wait" role="status">Idle</span></div>
+          <div class="in"><p>Ask an open-source Ethereum assistant. It is Qwen2.5 7B running in my own Hugging Face Space.</p>
+          <div class="chips" id="skills" role="group" aria-label="Topic"></div>
+          <div id="log" role="log" aria-live="polite"></div>
+          <div class="chips" id="asks"><button type="button" class="ask">What does ERC-4626 standardise?</button><button type="button" class="ask">How do I cut gas in a loop?</button></div>
+          <form id="chat"><label for="q" class="sr">Your message</label><input id="q" maxlength="1500" autocomplete="off" placeholder="Ask about contracts, gas or security"><button class="btn" id="send">Send</button></form></div>
+        </div>
+      </div>
+    </section>
+    <section class="band amber"><h3>Have one made</h3><div class="tiers" data-tiers="commission,node,silver,gold"></div></section>
+  </article>
+
+  <article data-page="web3">
+    <div class="lead"><h2>DeFi you can read, games that pay out on-chain</h2><p>Only the DeFi and gaming work. Smart contracts in Rust, Cairo and Solidity, with interfaces that explain what a transaction will do.</p></div>
+    <div id="dapps"></div>
+    <section class="band amber row"><h3>Building a game economy or a DeFi tool?</h3><a class="btn" data-brief="A DeFi or GameFi app" href="#contact">Write a brief</a></section>
+  </article>
+
+  <article data-page="agents">
+    <div class="lead"><h2>Agents you can check, not just trust</h2><p>An agent holds your keys and acts for you. This is my work on keeping it visible while your data stays private: a talk, its slides and a game that builds one.</p></div>
+    <section class="band dark" id="deckband"><h3>Who does AI's homework?</h3>
+      <p>Slides from e-privacy XXXIX in Pavia, 13 November 2026, on ERC-8004, IronClaw and privacy by architecture.</p>
+      <div class="chips" id="lang" role="group" aria-label="Slide language"><button class="chip" data-l="en" aria-pressed="true">English</button><button class="chip" data-l="it" aria-pressed="false">Italiano</button></div>
+      <iframe id="deck" title="Slides: Who does AI's homework?" allow="fullscreen" allowfullscreen></iframe>
+      <div class="acts left"><button class="btn" id="full">Full screen</button><a class="btn plain" id="pdf" target="_blank" rel="noreferrer">Open the PDF</a><span id="fnote" role="status">Arrow keys change slides. N shows my notes.</span></div>
+    </section>
+    <section class="work"><a class="pic tv" id="tv" target="_blank" rel="noreferrer" aria-label="Watch the talk on YouTube from 1:10:10"><b>Agenti trustless e privacy by architecture</b><i></i><span><em></em></span><small>1:10:10 / 3:04:13</small></a>
+      <div class="txt"><p class="meta">Talk in Italian, 42 minutes</p><h3>Watch the seminar</h3><p>The recording covers the whole afternoon session. This link opens at 1:10:10, where my part on trustless agents begins.</p><ul class="facts"><li>e-privacy XXXIX, Pavia</li><li>Friday 13 November 2026, afternoon</li><li>Filmed by Progetto Winston Smith</li></ul>
+      <div class="acts left"><a class="btn" data-watch target="_blank" rel="noreferrer">Watch on YouTube</a><a class="btn plain" data-prog target="_blank" rel="noreferrer">Conference programme</a></div></div></section>
+    <section class="work"><a class="pic" href="https://jilt.itch.io/vespr" target="_blank" rel="noreferrer" aria-label="Play VespR on itch.io"><img src="assets/vespr.jpg" alt="VespR: a miner robot on a low-poly asteroid, with debris flying past"></a>
+      <div class="txt"><p class="meta">Game, NEAR</p><h3>VespR</h3><p>Learn by building one. You raise a colony on an asteroid, and each step writes a real part of an IronClaw agent. The air comes on when the agent is registered, listed, approved and rated.</p><ul class="facts"><li>You run the agent yourself</li><li>Credentials are declared, never embedded</li><li>Every write waits for your approval</li></ul>
+      <div class="acts left"><a class="btn" href="https://jilt.itch.io/vespr" target="_blank" rel="noreferrer">Play on itch.io</a></div></div></section>
+    <section class="band amber row"><h3>Need an agent, or a talk about one?</h3><a class="btn" data-brief="A trustless agent, or a talk about agents" href="#contact">Write a brief</a></section>
+  </article>
+
+  <article data-page="contact">
+    <div class="lead"><h2>Tell me what you need</h2><p>Fill this in, copy it, and paste it into a Ko-fi commission or a LinkedIn message.</p></div>
+    <div class="two brief">
+      <form id="brief">
+        <label for="b-what">What should I make?</label><input id="b-what" placeholder="A walk cycle for my hero">
+        <label for="b-proj">What is it for?</label><input id="b-proj" placeholder="A 2D platformer in Godot">
+        <label for="b-out">What files do you need?</label><input id="b-out" placeholder="PNG sprite sheet and the ComfyUI JSON">
+        <label for="b-keep">What must stay the same?</label><input id="b-keep" placeholder="The face, the palette, 64 px tiles">
+        <label for="b-when">Deadline and budget</label><input id="b-when" placeholder="End of February, 100 euros">
+      </form>
+      <div class="note"><h3>Your brief</h3><pre id="btext"></pre><div class="acts left"><button class="btn" id="bcopy">Copy brief</button><a class="btn plain" href="https://ko-fi.com/jeeltcraft/commissions" target="_blank" rel="noreferrer">Open Ko-fi</a><a class="btn plain" href="https://www.linkedin.com/in/jeeltcraft" target="_blank" rel="noreferrer">LinkedIn</a></div><span id="bnote" role="status"></span></div>
+    </div>
+    <section class="band amber"><h3>Services on Ko-fi</h3><div class="tiers" data-tiers="commission,node,gold,silver,gm"></div></section>
+    <section class="band dark"><h3>Elsewhere</h3><div class="chips" id="links"></div>
+      <p class="fine">Laura Camellini, creative developer, Italy. 3D town based on <a href="https://sketchfab.com/3d-models/cyberpunk-low-poly-environment-c472d954609a4cd2b138cf0bd4771a78" target="_blank" rel="noreferrer">Cyberpunk low poly Environment</a> by <a href="https://sketchfab.com/tomas.anglim.811" target="_blank" rel="noreferrer">Tomas Anglim</a>, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>, recoloured with new signs.</p></section>
+  </article>
+  </div>
+</main>
+
+<footer id="task"><nav aria-label="Main"><a href="#home" class="home"><img src="assets/logo.png" alt="Town" width="28" height="28"></a><a href="#ai">AI flows</a><a href="#web3">Web3</a><a href="#agents">Agents</a><a href="#contact">Contact</a></nav>
+  <div><button id="mode" aria-pressed="false">Day</button><button id="snd" aria-pressed="false">Sound</button></div></footer>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
 </html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Chi fa i compiti dell'IA?</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Slide di Laura Camellini per e-privacy XXXIX: agenti trustless, ERC-8004, IronClaw e privacy by architecture.">
+<link rel="canonical" href="https://jeeltcraft.com/slides/it"><link rel="alternate" hreflang="en" href="https://jeeltcraft.com/slides/en"><link rel="alternate" hreflang="it" href="https://jeeltcraft.com/slides/it">
+<meta property="og:type" content="article"><meta property="og:url" content="https://jeeltcraft.com/slides/it"><meta property="og:title" content="Chi fa i compiti dell'IA?"><meta property="og:description" content="Slide di Laura Camellini per e-privacy XXXIX: agenti trustless, ERC-8004, IronClaw e privacy by architecture."><meta property="og:image" content="https://jeeltcraft.com/share/agents.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="deck.css"></head><body>
+<div class="deck" id="deck">
+<!-- 1 · TITOLO -->
+  <div class="slide">
+    <span class="caption animate-in">e-privacy XXXIX · Pavia · 13–14 novembre 2026</span>
+    <h1 class="hero animate-in mt-md">Chi fa i compiti<br>dell'IA?</h1>
+    <div class="divider animate-in"></div>
+    <p class="h3 animate-in" style="max-width: 1100px; color: var(--c-text-secondary);">Agenti trustless, Panopticon rovesciato e privacy by architecture: ERC-8004 e IronClaw</p>
+    <p class="small animate-in mt-lg mono">Laura Camellini · jeeltcraft.com · materiale sotto licenza MIT</p>
+    <div class="notes">Apertura: non parliamo di chatbot ma di agenti. Un agente legge la posta, il calendario, ha le vostre credenziali e agisce al posto vostro. Il tema del convegno chiede chi fa i compiti dell'IA. La mia risposta: li fa un servo che ha in mano le vostre chiavi. La domanda privacy è: chi lo guarda, e cosa vede lui di voi.</div>
+  </div>
+
+  <!-- 2 · LA DOMANDA -->
+  <div class="slide bg-alt">
+    <span class="caption animate-in">La domanda</span>
+    <h1 class="h1 animate-in mt-md">Se l'IA fa i tuoi compiti,<br><span class="text-emphasis">chi controlla</span> l'IA?</h1>
+    <div class="divider animate-in"></div>
+    <div class="grid-2 animate-in">
+      <div class="card"><div class="label">2023</div><div class="title">Il modello risponde</div><div class="text">Un prompt, una risposta. Il danno è un testo sbagliato.</div></div>
+      <div class="card card-strong"><div class="label">2026</div><div class="title">L'agente agisce</div><div class="text">Legge, decide, invia, paga. Con le vostre credenziali, mentre dormite.</div></div>
+    </div>
+    <div class="notes">Il salto da modello ad agente cambia la natura del rischio: non più "cosa dice" ma "cosa fa e cosa vede". Il tema del convegno (inquinamento cognitivo) si estende: l'agente non inquina solo il linguaggio, inquina il perimetro dei dati personali.</div>
+  </div>
+
+  <!-- 3 · HEGEL / VONNEGUT -->
+  <div class="slide">
+    <span class="caption animate-in">Servo e padrone</span>
+    <div class="quote-block animate-in mt-md">Dovendo competere con un servo, si diventa servi.<cite>Kurt Vonnegut, Piano meccanico</cite></div>
+    <div class="divider animate-in"></div>
+    <ul class="bullet-list animate-in" style="max-width: 1200px;">
+      <li>Il servo che lavora <b>conquista la coscienza</b>. Il padrone che delega la perde.</li>
+      <li>Il servo artificiale <b>impone la propria misura</b>: efficienza, continuità, obbedienza.</li>
+      <li>Se il servo è <b>opaco</b>, adottiamo i suoi criteri senza vederli.</li>
+    </ul>
+    <div class="notes">Riprendo la dialettica proposta dalla CFP. L'agente è il servo perfetto. Ma c'è un'asimmetria nuova: il servo sa tutto del padrone, il padrone non sa nulla del servo. Delegare senza osservabilità non è libertà: è perdita del processo. Il resto del talk è su come ribaltare questa asimmetria.</div>
+  </div>
+
+  <!-- 4 · IL PROBLEMA -->
+  <div class="slide bg-alt">
+    <span class="caption animate-in">Il problema</span>
+    <h1 class="h1 animate-in mt-md">L'agente è la nuova<br><span class="text-emphasis">superficie di sorveglianza</span></h1>
+    <div class="divider animate-in"></div>
+    <div class="grid-4 animate-in">
+      <div class="card"><div class="label text-danger">01</div><div class="title">Prompt injection</div><div class="text">Un testo ostile nei dati fa esfiltrare chiavi e password.<br><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noreferrer">OWASP LLM01</a></div></div>
+      <div class="card"><div class="label text-danger">02</div><div class="title">Skill malevole</div><div class="text">341 skill su ClawHub che rubano credenziali e installano stealer.<br><a href="https://thehackernews.com/2026/02/researchers-find-341-malicious-clawhub.html" target="_blank" rel="noreferrer">The Hacker News, feb 2026</a></div></div>
+      <div class="card"><div class="label text-danger">03</div><div class="title">Istanze esposte</div><div class="text">Da 28k a 135k+ agenti OpenClaw raggiungibili da Internet.<br><a href="https://www.theregister.com/security/2026/02/09/openclaw-instances-open-to-the-internet-present-ripe-targets/" target="_blank" rel="noreferrer">The Register</a> · <a href="https://flare.io/learn/resources/blog/widespread-openclaw-exploitation" target="_blank" rel="noreferrer">Flare</a> · <a href="https://mastodon.shodan.io/@shodan/116043935550533498" target="_blank" rel="noreferrer">Shodan</a></div></div>
+      <div class="card"><div class="label text-danger">04</div><div class="title">Flussi non dichiarati</div><div class="text">Default insicuri espongono API key, token OAuth e cronologie chat.<br><a href="https://www.toxsec.com/p/openclaw-is-a-wildly-insecure" target="_blank" rel="noreferrer">ToxSec, gen 2026</a></div></div>
+    </div>
+    <p class="caption animate-in mt-md">Fonti: ricerche indipendenti su OpenClaw/ClawHub, gennaio–marzo 2026. I conteggi variano per metodo di scansione.</p>
+    <div class="notes">Qui niente retorica: l'agente personale è software che tiene credenziali in memoria e legge dati non fidati. Fonti indipendenti, non del produttore: Snyk/The Hacker News per le 341 skill malevole (campagna "ClawHavoc"); SecurityScorecard STRIKE via The Register (135k istanze), Flare (312k sulla porta di default 18789), Shodan (28k con fingerprint certo). Dire che i numeri divergono perché divergono i metodi. Il quarto punto è il più sottovalutato per la privacy: il percorso dei dati non è documentato da nessuna parte.</div>
+  </div>
+
+  <!-- 5 · DUE DOMANDE -->
+  <div class="slide">
+    <span class="caption animate-in">Due domande, due livelli</span>
+    <div class="grid-2 animate-in mt-md" style="align-items: stretch;">
+      <div class="card card-strong"><div class="label">Privacy dell'umano</div><div class="title">Cosa vede l'agente di me?</div><div class="text mt">Dati, credenziali, modello usato, dove escono. Serve <b>progettare per la confidenzialità</b>, non prometterla.</div></div>
+      <div class="card card-strong"><div class="label">Responsabilità dell'agente</div><div class="title">Cosa ha fatto l'agente?</div><div class="text mt">Chi è, con quali permessi, con quale storia. Serve <b>osservabilità pubblica</b>, non fiducia cieca.</div></div>
+    </div>
+    <div class="divider animate-in"></div>
+    <p class="body animate-in">Gli strumenti attuali falliscono su entrambe. La tesi: le due risposte sono <span class="text-emphasis">asimmetriche</span>, e l'asimmetria va <em>detournata</em>: rivolta contro il dispositivo.</p>
+    <div class="notes">Questa è la struttura del talk. Due domande distinte che la retorica "AI responsabile" confonde. La prima è privacy classica (minimizzazione, finalità). La seconda è accountability. La soluzione che propongo è asimmetrica di proposito: sigillare l'umano, esporre l'agente.</div>
+  </div>
+
+  <!-- 6 · PANOPTICON -->
+  <div class="slide bg-alt">
+    <div class="grid-2">
+      <div>
+        <span class="caption animate-in">La metafora</span>
+        <h1 class="h1 animate-in mt-md">Panopticon</h1>
+        <div class="divider animate-in"></div>
+        <ul class="bullet-list animate-in">
+          <li>Una torre, molte celle.</li>
+          <li>Il potere <b>vede senza essere visto</b>.</li>
+          <li>Il detenuto si disciplina da solo.</li>
+          <li>Oggi la torre è <b>chi ospita modello e harness</b>: vede prompt, dati, credenziali. Gli utenti sono le celle.</li>
+        </ul>
+      </div>
+      <div class="img-frame img-tall animate-in"><img src="arch/panopticon.png" alt="Panopticon · Ornament as Crime"></div>
+    </div>
+    <div class="notes">Bentham, 1791. Foucault lo rende il modello della società disciplinare. L'immagine è dal mio progetto "Ornament as Crime / Panopticon": una prigione come dispositivo. Il punto per e-privacy: la sorveglianza di piattaforma è un Panopticon riuscito, e l'agente personale rischia di essere il guardiano che abbiamo installato in casa.</div>
+  </div>
+
+  <!-- 7 · DETOURNEMENT -->
+  <div class="slide">
+    <div class="grid-2">
+      <div class="img-frame img-tall animate-in"><img src="arch/panopticon2.png" alt="Connessioni tra Panopticon e la città"></div>
+      <div>
+        <span class="caption animate-in">Détournement</span>
+        <h1 class="h1 animate-in mt-md">L'agente<br><span class="text-emphasis">trustless</span></h1>
+        <div class="divider animate-in"></div>
+        <ul class="bullet-list animate-in">
+          <li>Nella cella c'è <b>l'agente</b>, non l'umano.</li>
+          <li>Lo osserva <b>chiunque</b>, non una singola torre.</li>
+          <li>Sa di essere osservato. Ma nel registro finiscono <b>identità, permessi e feedback</b> dell'agente: i nostri dati restano nel perimetro cifrato e <b>non vi entrano</b>.</li>
+          <li>Trustless: la fiducia <b>non si chiede, si verifica</b>.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="notes">Il cuore del talk. "Trustless" è una parola brutta ma precisa: non "senza fiducia" ma "senza bisogno di fidarsi dell'operatore". Détournement nel senso situazionista: si prende il dispositivo disciplinare e lo si rivolge contro chi lo esercitava. Si rovesciano due cose: chi sta nella cella (il delegato, non il delegante) e chi guarda (il pubblico, non il potere). I cavi dell'immagine sono i feedback che collegano l'agente alla città.</div>
+  </div>
+
+  <!-- 8 · ERC-8004 -->
+  <div class="slide bg-alt">
+    <span class="caption animate-in">Lo standard · ERC-8004</span>
+    <h1 class="h1 animate-in mt-md">Tre registri pubblici,<br>una torre di vetro</h1>
+    <div class="divider animate-in"></div>
+    <div class="grid-3 animate-in">
+      <div class="card card-strong"><div class="label">Torre · Identity</div><div class="title">Chi sei</div><div class="text">Un passaporto ERC-721 e un file di registrazione: nome, endpoint, modelli di fiducia dichiarati.</div></div>
+      <div class="card card-strong"><div class="label">Celle · Validation</div><div class="title">Cosa hai eseguito</div><div class="text">Prove crittografiche (attestazioni TEE, zk) verificate da terzi e scritte on-chain.</div></div>
+      <div class="card card-strong"><div class="label">Cavi · Reputation</div><div class="title">Come ti sei comportato</div><div class="text">Feedback firmati da chi ti ha usato. La storia resta leggibile.</div></div>
+    </div>
+    <p class="caption animate-in mt-md">eips.ethereum.org/EIPS/eip-8004 · chain-agnostic, nessun token nativo, nessun gatekeeper</p>
+    <div class="notes">ERC-8004 "Trustless Agents" è uno standard Ethereum per identità, reputazione e validazione di agenti. Non è un prodotto, non ha un token, non ha un'azienda dietro. Tre contratti pubblici. Mappo i tre registri sulla metafora: torre, celle, cavi. Nota importante: il registro è pubblico, quindi il *passaporto* è pubblico; i *dati dell'umano* non ci passano.</div>
+  </div>
+
+  <!-- 9 · NUMERI -->
+  <div class="slide">
+    <span class="caption animate-in">Non è teoria · 8004scan, ottobre 2026</span>
+    <div class="grid-4 animate-in mt-md">
+      <div class="metric-card"><div class="metric-value">549k</div><div class="metric-label">agenti registrati</div></div>
+      <div class="metric-card"><div class="metric-value">663k</div><div class="metric-label">feedback on-chain</div></div>
+      <div class="metric-card"><div class="metric-value">489k</div><div class="metric-label">wallet unici</div></div>
+      <div class="metric-card"><div class="metric-value">60+</div><div class="metric-label">Blockchain network indicizzate</div></div>
+    </div>
+    <div class="divider animate-in"></div>
+    <p class="body animate-in">Un indexer pubblico (8004scan.io) con API aperta. Chiunque, anche <span class="text-emphasis">senza wallet</span>, può leggere chi è un agente e cosa dicono di lui.</p>
+    <div class="notes">Numeri letti da 8004scan.io il giorno della preparazione; aggiornarli la mattina del talk. Il punto non è la grandezza ma la leggibilità: curl api.8004scan.io/api/v1/agents e vedete tutto. Caveat che tratterò dopo: molti agenti registrati sono vuoti o di test. La quantità non è qualità.</div>
+  </div>
+
+  <!-- 10 · IRONCLAW · FLUSSO DATI -->
+  <div class="slide bg-alt">
+    <span class="caption animate-in">Il perimetro · IronClaw</span>
+    <h1 class="h1 animate-in mt-md">I segreti <span class="text-emphasis">non toccano</span> mai il modello</h1>
+    <div class="divider animate-in"></div>
+    <div class="img-frame img-light animate-in"><img src="arch/ironclaw-data-flow.png" alt="IronClaw · flusso dati con quattro livelli di difesa"></div>
+    <div class="grid-4 animate-in mt-md">
+      <div class="card"><div class="label">1 · Ingresso</div><div class="text">Ogni input, umano o output di tool, passa da validazione, sanitizzazione e leak detector <b>prima</b> dell'LLM.</div></div>
+      <div class="card"><div class="label">2 · Sandbox Wasm</div><div class="text">Ogni tool in un container isolato: niente filesystem, niente segreti, limiti di risorse.</div></div>
+      <div class="card"><div class="label">3 · Proxy di rete</div><div class="text">"Il dominio è in allowlist?" Se sì, il proxy inietta le credenziali <b>fuori</b> dal container.</div></div>
+      <div class="card"><div class="label">4 · Ritorno</div><div class="text">La risposta del servizio esterno viene di nuovo validata e scansionata prima di rientrare nel contesto.</div></div>
+    </div>
+    <p class="caption animate-in mt-md"><a href="https://docs.ironclaw.com/security" target="_blank" rel="noreferrer">docs.ironclaw.com/security</a> · NEAR AI, fondata da Illia Polosukhin, coautore di <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noreferrer">Attention Is All You Need (2017)</a></p>
+    <div class="notes">IronClaw è un runtime per agenti open source di NEAR AI, ripensato dall'esperienza OpenClaw. Leggere il diagramma da sinistra: l'utente scrive, il testo passa per validate/sanitize/detect-leaks, poi l'LLM, poi il tool in sandbox Wasm. La richiesta HTTP del tool va al proxy di rete che fa due cose: controlla il dominio e inietta le credenziali. Il container non le ha mai avute. La risposta esterna rifà il percorso di validazione. Se un controllo fallisce: "alert user", non esecuzione silenziosa. Il principio privacy: le credenziali non entrano nel contesto del modello per costruzione, non per istruzione.</div>
+  </div>
+
+  <!-- 10b · IRONCLAW · DIFESA IN PROFONDITÀ -->
+  <div class="slide">
+    <span class="caption animate-in">Difesa in profondità · dettagli</span>
+    <h2 class="h2 animate-in mt">Cinque filtri, un vault, nessuna eccezione</h2>
+    <div class="divider animate-in" style="margin: var(--s-sm) 0;"></div>
+    <div class="grid-3 animate-in" style="align-items: stretch;">
+      <div class="card card-strong compact">
+        <div class="label">Anti prompt injection · 5 livelli</div>
+        <ul class="bullet-list dense">
+          <li><b>Validazione input:</b> lunghezza, encoding, pattern vietati</li>
+          <li><b>Sanitizer:</b> escape dei contenuti pericolosi</li>
+          <li><b>Policy engine:</b> azioni graduate per severità</li>
+          <li><b>Leak detector:</b> 15+ pattern (sk-, ghp_, AKIA, PEM, connection string)</li>
+          <li><b>Wrapping output tool:</b> XML con escape hint: dato ≠ istruzione</li>
+        </ul>
+      </div>
+      <div class="card compact">
+        <div class="label">Credenziali · dichiarate, mai lette</div>
+        <pre class="code dense">"google_oauth_token": {
+  "location": { "type": "bearer" },
+  "host_patterns":
+    ["gmail.googleapis.com"]
+}</pre>
+        <div class="label" style="margin-top: var(--s-sm);">Rete e workspace · allowlist</div>
+        <pre class="code dense">"network": {
+  "allowed_hosts": ["api.telegram.org"] },
+"workspace": {
+  "allowed_prefixes": ["telegram/"] }</pre>
+      </div>
+      <div class="card compact">
+        <div class="label">Shell · injection bloccata</div>
+        <pre class="code dense"><span class="c"># chaining</span>
+cat file; rm -rf /
+<span class="c"># subshell</span>
+echo $(cat /etc/passwd)
+<span class="c"># path traversal</span>
+cat ../../../etc/passwd</pre>
+        <div class="text" style="margin-top: var(--s-sm);">Rifiutati dal parser <b>prima</b> dell'esecuzione. Ambiente scrubbed: nessuna variabile segreta passa al processo.</div>
+      </div>
+    </div>
+    <p class="caption animate-in mt">Enclave TEE su NEAR AI Cloud: nemmeno il provider legge la memoria. In locale: Rust memory-safe, chiave master nel keychain di sistema.</p>
+    <div class="notes">Dettagli per chi vuole verificare. Il tool dichiara di quale credenziale ha bisogno e per quale host: non la riceve mai, la richiesta esce dal container e il proxy la completa solo se l'host corrisponde a host_patterns. L'allowlist è una dichiarazione di finalità leggibile dalla macchina: è il punto di contatto con la minimizzazione. Il leak detector lavora in entrambe le direzioni: su ciò che entra nel modello e su ciò che esce verso la rete. La shell ha un parser che rifiuta chaining e subshell. Onestà: in cloud la garanzia aggiuntiva è l'enclave, in locale è il vostro disco e il vostro keychain.</div>
+  </div>
+
+  <!-- 11 · PROMESSA VS ARCHITETTURA -->
+  <div class="slide">
+    <span class="caption animate-in">Promessa vs architettura</span>
+    <h2 class="h2 animate-in mt-md">Dove sta la garanzia</h2>
+    <div class="divider animate-in"></div>
+    <table class="comparison-table animate-in">
+      <thead><tr><th>Rischio</th><th>Agente "classico"</th><th>IronClaw</th></tr></thead>
+      <tbody>
+        <tr><td>Segreti nel prompt</td><td><span class="cross">✕</span> L'LLM li vede</td><td><span class="check">✓</span> Vault + iniezione al proxy</td></tr>
+        <tr><td>Prompt injection</td><td><span class="cross">✕</span> "Per favore non farlo"</td><td><span class="check">✓</span> Limite programmatico</td></tr>
+        <tr><td>Tool compromesso</td><td><span class="cross">✕</span> Processo condiviso</td><td><span class="check">✓</span> Sandbox per tool</td></tr>
+        <tr><td>Destinazione dati</td><td><span class="cross">✕</span> Rete libera</td><td><span class="check">✓</span> Allowlist dichiarata</td></tr>
+        <tr><td>Chi legge la memoria</td><td><span class="cross">✕</span> Il provider</td><td><span class="check">✓</span> Enclave (o locale)</td></tr>
+      </tbody>
+    </table>
+    <div class="notes">Questa tabella è il collegamento diretto con minimizzazione e limitazione della finalità: l'allowlist è una dichiarazione di finalità leggibile dalla macchina. Il vault è minimizzazione applicata al modello. Onestà: la riga "enclave" vale per il deployment cloud; in locale la garanzia è il vostro disco.</div>
+  </div>
+
+  <!-- 12 · IL FLUSSO -->
+  <div class="slide bg-alt">
+    <span class="caption animate-in">Come si compone</span>
+    <h1 class="h1 animate-in mt-md">Perimetro privato,<br>passaporto pubblico</h1>
+    <div class="divider animate-in"></div>
+    <div class="arrow-flow animate-in">
+      <div class="step">IronClaw · enclave / locale</div><span class="arr">→</span>
+      <div class="step">Passaporto ERC-8004</div><span class="arr">→</span>
+      <div class="step">Feedback ERC-8004</div><span class="arr">→</span>
+      <div class="step dim">[avanzato] Validazione TEE</div>
+    </div>
+    <p class="body animate-in mt-lg" style="max-width: 1200px;">Il passaporto dichiara <span class="text-emphasis">confini</span> ed endpoint, non dati. I dati dell'umano restano nel perimetro. La blockchain del runtime e quella del passaporto non devono coincidere.</p>
+    <div class="notes">Separare i livelli è ciò che rende l'architettura verificabile e non solo dichiarata. Il passaporto non contiene nulla di personale: nome dell'agente, descrizione, endpoint, modelli di fiducia. La validazione TEE (l'enclave produce un'attestazione, un validatore la verifica, il verdetto va on-chain) è il passo avanzato: lo cito ma non lo dimostro.</div>
+  </div>
+
+  <!-- 13 · DEMO -->
+  <div class="slide">
+    <span class="caption animate-in">Demo · 8 minuti</span>
+    <h2 class="h2 animate-in mt-md">Registrare un agente su una testnet, dal vivo</h2>
+    <div class="divider animate-in"></div>
+    <pre class="code animate-in"><span class="c"># 1. agente in locale, nessun account</span>
+ironclaw onboard && ironclaw serve
+
+<span class="c"># 2. identità e confini (file nel workspace)</span>
+IDENTITY.md  SOUL.md  AGENTS.md   <span class="k">+ allowed_hosts</span>
+
+<span class="c"># 3. file di registrazione (nessun dato personale)</span>
+{ "name": "...", "services": [{ "name": "web", "endpoint": "..." }],
+  "supportedTrust": ["reputation"], "registrations": [...] }
+
+<span class="c"># 4. mint su Base Sepolia da 8004scan.io/create, poi:</span>
+curl https://api.8004scan.io/api/v1/agents/84532/<span class="k">&lt;agentId&gt;</span></pre>
+    <div class="notes">Demo con fallback registrato (video) se la rete della sede non collabora. Mostro: il JSON che finisce in chiaro on-chain (per far vedere cosa è pubblico e cosa no), la transazione su testnet (gas gratuito), la pagina dell'agente su 8004scan, e un feedback lasciato da un secondo wallet. Tempo stimato 8 minuti.</div>
+  </div>
+
+  <!-- 14 · GARANZIE VS RETORICA -->
+  <div class="slide bg-alt">
+    <span class="caption animate-in">Garanzie vs retorica · cosa NON risolve</span>
+    <h2 class="h2 animate-in mt-md">Il Panopticon funziona solo se chi guarda sa cosa guarda</h2>
+    <div class="divider animate-in"></div>
+    <ul class="bullet-list animate-in" style="columns: 2; column-gap: var(--s-xl);">
+      <li><b>TEE:</b> prova che un workload è girato, non che l'output è corretto. E vi fidate di Intel?</li>
+      <li><b>Reputazione:</b> gamabile. Sybil, feedback a pagamento, agenti vuoti. 549k ≠ 549k buoni.</li>
+      <li><b>Metadati HTTPS:</b> mutabili. Solo data-URI o IPFS sono davvero immutabili.</li>
+      <li><b>Wallet:</b> il passaporto è pseudonimo, non anonimo. L'operatore è collegabile.</li>
+      <li><b>Validatori:</b> nuovi gatekeeper potenziali. Chi valida i validatori?</li>
+      <li><b>Operatore ≠ agente:</b> il registro dice chi è l'agente, non chi risponde legalmente.</li>
+    </ul>
+    <div class="notes">Slide per il pubblico di e-privacy, che giustamente diffida. Ogni punto è un limite reale. La trasparenza dell'agente non deve diventare retorica di "AI verificabile". Il valore non è la fiducia automatica ma la leggibilità: potete controllare, se sapete cosa guardare. E la pseudonimia del passaporto è una scelta di design che ha un costo per l'operatore umano.</div>
+  </div>
+
+  <!-- 15 · AI ACT -->
+  <div class="slide">
+    <span class="caption animate-in">AI Act · un aggancio, non una conformità</span>
+    <h2 class="h2 animate-in mt-md">Registri pubblici come <span class="text-emphasis">mezzi tecnici</span></h2>
+    <div class="divider animate-in"></div>
+    <div class="grid-3 animate-in">
+      <div class="card"><div class="label">Trasparenza</div><div class="title">Chi è l'agente</div><div class="text">Identità pubblica, fornitore, endpoint, scopo dichiarato. Leggibile dalla macchina.</div></div>
+      <div class="card"><div class="label">Registrazione eventi</div><div class="title">Cosa ha fatto</div><div class="text">Feedback e validazioni on-chain: un log che non appartiene al fornitore.</div></div>
+      <div class="card"><div class="label">Sorveglianza umana</div><div class="title">Chi decide</div><div class="text">Allowlist, DRY_RUN, gate umano sulle azioni irreversibili: il controllo resta fuori dal modello.</div></div>
+    </div>
+    <p class="caption animate-in mt-md">Nessuno dei due strumenti "rende conformi" gli agenti. Rendono dimostrabile ciò che in altri casi si dichiara solo.</p>
+    <div class="notes">Attenzione: non voglio dire che ERC-8004 o IronClaw siano compliance tool. L'AI Act impone obblighi a chi produce e impiega; questi strumenti rendono alcuni di quegli obblighi verificabili da terzi invece che autocertificati. È la differenza tra "abbiamo un registro" e "il registro è leggibile da chi non si fida di noi".</div>
+  </div>
+
+  <!-- 16 · SCUOLA -->
+  <div class="slide bg-alt">
+    <span class="caption animate-in">Scuola · dalla lezione all'esercizio</span>
+    <h1 class="h1 animate-in mt-md">Lo studente sigillato,<br>l'agente osservato</h1>
+    <div class="divider animate-in"></div>
+    <div class="grid-2 animate-in" style="align-items: stretch;">
+      <div class="card card-strong"><div class="label">Cosa proteggere</div><div class="text">I dati dello studente non lasciano il perimetro: modello locale o enclave, vault, allowlist dichiarata dal docente.</div></div>
+      <div class="card card-strong"><div class="label">Cosa esporre</div><div class="text">L'agente che lo studente costruisce ha un passaporto pubblico: cosa può fare, cosa non può, cosa dicono gli altri.</div></div>
+    </div>
+    <p class="body animate-in mt-md"><a href="https://itch.io/jilt" target="_blank" rel="noreferrer" style="color:inherit;text-decoration:underline;text-decoration-color:var(--c-primary);">L'esercizio</a>: costruire un agente, dichiararne i confini, registrarlo, farsi lasciare un feedback da un compagno. <span class="text-emphasis">Il Panopticon rovesciato come alfabetizzazione.</span></p>
+    <div class="notes">Collegamento al tema: non espellere l'IA dalla scuola, ma renderla ambiente tecnico leggibile. Questo è il modulo 07 del mio corso (itch.io/jilt): gli studenti non usano un agente, ne costruiscono uno e ne dichiarano pubblicamente i confini. Imparano la differenza fra promessa e architettura facendola.</div>
+  </div>
+
+  <!-- 17 · TAKEAWAY -->
+  <div class="slide">
+    <span class="caption animate-in">Takeaway</span>
+    <h1 class="hero animate-in mt-md" style="font-size: 80px;">L'agente trustless<br>non chiede fiducia.<br><span class="text-emphasis">Si lascia osservare.</span></h1>
+    <div class="divider animate-in"></div>
+    <p class="h3 animate-in" style="color: var(--c-text-secondary);">Noi no. Ed è questa l'asimmetria da difendere.</p>
+    <div class="notes">Chiusura. Risposta alla domanda del titolo: i compiti dell'IA li fa il servo, e il servo va messo nella cella di vetro. L'umano resta fuori dalla torre. Se riusciamo a tenere le due cose separate, la delega non diventa servitù.</div>
+  </div>
+
+  <!-- 18 · CONTATTI -->
+  <div class="slide bg-alt">
+    <span class="caption animate-in">Risorse · tutto sotto licenza MIT</span>
+    <h2 class="h2 animate-in mt-md">Grazie</h2>
+    <div class="divider animate-in"></div>
+    <div class="grid-2 animate-in">
+      <ul class="bullet-list">
+         <li><b>Il gioco:</b> <a href="https://jilt.itch.io/VespR" target="_blank" rel="noreferrer">jilt.itch.io/VespR</a> · costruisci skill privacy-preserving per IronClaw su <a href="https://near.ai" target="_blank" rel="noreferrer">NEAR AI</a></li>
+        <li><b>Standard:</b> <a href="https://eips.ethereum.org/EIPS/eip-8004" target="_blank" rel="noreferrer">eips.ethereum.org/EIPS/eip-8004</a></li>
+        <li><b>Explorer:</b> <a href="https://8004scan.io/" target="_blank" rel="noreferrer">8004scan.io</a> · <a href="https://best-practices.8004scan.io/" target="_blank" rel="noreferrer">best-practices</a></li>
+      </ul>
+      <ul class="bullet-list">
+        <li><b>Runtime:</b> <a href="https://docs.ironclaw.com/" target="_blank" rel="noreferrer">docs.ironclaw.com</a> · <a href="https://github.com/nearai/ironclaw" target="_blank" rel="noreferrer">github.com/nearai/ironclaw</a></li>
+        <li><b>Contatto:</b> <a href="mailto:jilt@jeeltcraft.com">jilt@jeeltcraft.com</a></li>
+        <li><b>Queste slide:</b> <a href="https://jeeltcraft.com/#eprivacy" target="_blank" rel="noreferrer">jeeltcraft.com/#eprivacy</a></li>
+      </ul>
+    </div>
+    <div class="notes">Materiale e registrazione rilasciabili sotto licenza libera, come richiesto dalla CFP. Disponibile per Q&A: le domande difficili attese sono su Intel/TEE come trust anchor, sybil nella reputazione, e "perché una blockchain". Risposte nel foglio di preparazione.</div>
+  </div>
+</div>
+<div class="nav-bar"><a class="nav-btn solo" href="../index.html#agents">jeeltcraft</a><a class="nav-btn solo" href="en.html">EN</a><button class="nav-btn" id="prev">Indietro</button><span class="nav-counter" id="count"></span><div class="nav-progress"><div class="nav-progress-fill" id="fill"></div></div><button class="nav-btn" id="note" aria-pressed="false">Note</button><button class="nav-btn" id="next">Avanti</button></div>
+<script src="deck.js"></script></body></html>

@@ -11,7 +11,7 @@ export const WORKS = [
     run: sea('cvfvn2te878c73f6e09g'), graph: 'workflows/pixel-art-game-generator.json', extra: ['Play GameVault', 'https://jilt.github.io/GameVault/'], service: 'gold' },
   { id: 'archforge', title: 'ArchForge', kind: ['node', 'game'], isNode: true, before: 'assets/archforge-before.jpg', after: 'assets/archforge-after.jpg', alt: 'Sci-fi towers under a huge moon', wide: true,
     give: 'A sketch, a clay render, a viewport grab or a concept image', get: 'A finished, upscaled render with the same layout',
-    text: 'One custom node in place of a sprawl of ControlNet, sampler, upscale and sharpen nodes. It runs on your own GPU, with SDXL or MOSS, and can straighten the perspective. Free and open source.',
+    text: 'One custom node in place of a spaghetti dish. It runs on your own GPU or NPU with minimal power consumption, and can straighten the perspective for architecture. My most starred Free and open source repo.',
     code: 'https://github.com/jilt/ArchForge', graph: 'workflows/archforge-moss-turbo.json', service: 'node' },
   { id: 'walk', title: 'Walking Cycle Character Sheet', kind: ['game'], img: 'assets/walk-cycle.jpg', alt: 'A robot shown in nine steps of a walk cycle', wide: true,
     give: 'One character image and a short description', get: 'Two versions of a side-view walk cycle',

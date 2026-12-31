@@ -8,7 +8,7 @@ A static site: no build step. Upload this folder to Vercel (Framework preset: Ot
 - `chat.js`: the Luminous chat.
 - `slides/`: the e-privacy deck in English and Italian, taken from the Vue pages. Each also opens on its own at `/slides/en.html` and `/slides/it.html`. Old links to `#eprivacy` and `#eprivacy-en` still work and open the Agents section.
 - HooKeeper's explainer plays from Google Drive when a visitor presses play. Keep the file shared with "anyone with the link". To swap it, change `video` in `data.js`.
-- `workflows/`: `pixel-art-game-generator.json` is the graph from jilt/GameVault. `droidcore-boss-intro.json` and `menu-loop.json` are new and have not been run yet. File names must match the models you have installed.
+- `workflows/`: `pixel-art-game-generator.json` is the graph from jilt/GameVault. `droidcore-boss-intro.json` and `menu-loop.json` have not been run yet and are no longer shown on the site. `villa-flow.json` is the boss graph relabelled as a preview for the villa card; it has not been run, and its LoRA file name is a placeholder. File names must match the models you have installed.
 
 ## Search and social
 
